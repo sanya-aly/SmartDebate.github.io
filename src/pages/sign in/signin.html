@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - SmartDebate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%); color: #e2e8f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(148, 163, 184, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #6C5CE7 0%, #00C2FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .btn-gradient { background: linear-gradient(135deg, #6C5CE7 0%, #00C2FF 100%); transition: all 0.3s ease; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4); }
+        nav { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.1); }
+        input { background: rgba(51, 65, 85, 0.5) !important; border: 1px solid rgba(148, 163, 184, 0.2) !important; color: #e2e8f0 !important; }
+        input::placeholder { color: rgba(148, 163, 184, 0.5) !important; }
+        input:focus { border-color: #00C2FF !important; outline: none !important; box-shadow: 0 0 0 3px rgba(0, 194, 255, 0.1) !important; }
+        #mobileMenu { transition: all 0.3s ease; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-comments text-2xl gradient-text"></i>
+                    <span class="font-bold text-xl gradient-text">SmartDebate</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="../../../index.html" class="hover:text-cyan-400 transition font-semibold">Home</a>
+                    <a href="../about/about.html" class="hover:text-cyan-400 transition font-semibold">About</a>
+                    <a href="../contact/contact.html" class="hover:text-cyan-400 transition font-semibold">Contact</a>
+                </div>
+
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden md:flex space-x-4">
+                    <a href="../sign up/signup.html" class="px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition font-semibold">Sign Up</a>
+                    <a href="signin.html" class="px-4 py-2 rounded-lg btn-gradient text-white font-semibold">Sign In</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-cyan-400 text-2xl hover:text-cyan-300 transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu (Hidden by default) -->
+            <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 border-t border-slate-700 py-4">
+                <div class="flex flex-col space-y-4 px-4">
+                    <a href="../../../index.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">Home</a>
+                    <a href="../about/about.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">About</a>
+                    <a href="../contact/contact.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">Contact</a>
+                    <div class="border-t border-slate-700 pt-4 flex flex-col space-y-2">
+                        <a href="../sign up/signup.html" class="px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition font-semibold text-center">Sign Up</a>
+                        <a href="signin.html" class="px-4 py-2 rounded-lg btn-gradient text-white font-semibold text-center">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="min-h-screen flex items-center justify-center px-4 py-12 mt-8">
+        <div class="max-w-md w-full">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-600 to-cyan-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-comments text-white text-2xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold mb-2 gradient-text">Welcome Back</h1>
+                <p class="text-slate-300">Sign in to continue your debates</p>
+            </div>
+
+            <div class="glass rounded-2xl p-8 border border-purple-500/20 mb-6">
+<form action="https://formspree.io/f/mgonjvzq" method="POST" class="space-y-6">
+
+    <!-- Email -->
+    <div>
+        <label class="block font-semibold mb-2">Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-lg" required>
+    </div>
+
+    <!-- Password -->
+    <div>
+        <label class="block font-semibold mb-2">Password</label>
+        <div class="relative">
+            <input type="password" name="password" placeholder="Enter your password"
+                class="w-full px-4 py-3 rounded-lg pr-10" required>
+        </div>
+    </div>
+
+    <!-- Remember me -->
+    <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2">
+            <input type="checkbox" name="remember_me" class="w-4 h-4 rounded">
+            <span class="text-sm text-slate-300">Remember me</span>
+        </label>
+        <a href="#" class="text-sm text-cyan-400">Forgot password?</a>
+    </div>
+
+    <!-- Honeypot -->
+    <input type="text" name="_gotcha" style="display:none">
+
+    <!-- Privacy Notice -->
+    <p class="text-sm text-gray-400">
+        By signing in, you agree to our 
+        <a href="privacy.html" class="text-cyan-400 underline">Privacy Policy</a>.
+    </p>
+
+    <!-- Terms Checkbox (IMPORTANT) -->
+    <div class="flex items-center">
+        <input type="checkbox" required class="mr-2">
+        <label class="text-sm">
+            I agree to the Terms & Conditions
+        </label>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit"
+        class="w-full btn-gradient py-3 rounded-lg text-white font-semibold text-lg">
+        Sign In
+    </button>
+
+</form>
+
+                <div class="flex items-center my-6">
+                    <div class="flex-1 border-t border-slate-700"></div>
+                    <span class="px-4 text-slate-400">Or continue with</span>
+                    <div class="flex-1 border-t border-slate-700"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="glass rounded-lg py-3 border border-slate-600 hover:border-cyan-400 transition flex items-center justify-center gap-2">
+                        <i class="fab fa-google text-cyan-400"></i>
+                        <span class="text-sm">Google</span>
+                    </button>
+                    <button class="glass rounded-lg py-3 border border-slate-600 hover:border-cyan-400 transition flex items-center justify-center gap-2">
+                        <i class="fab fa-github text-cyan-400"></i>
+                        <span class="text-sm">GitHub</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass rounded-lg p-4 border border-blue-500/20 text-center mb-6">
+                <p class="text-slate-300">Don't have an account? <a href="./signup.html" class="text-cyan-400 font-semibold hover:text-cyan-300">Sign up here</a></p>
+            </div>
+
+            <div class="glass rounded-lg p-4 border border-green-500/20">
+                <h3 class="font-bold mb-3 flex items-center gap-2">
+                    <i class="fas fa-shield-alt text-green-400"></i> Security Tips
+                </h3>
+                <ul class="text-sm text-slate-400 space-y-2">
+                    <li>✓ Never share your password</li>
+                    <li>✓ Use a strong, unique password</li>
+                    <li>✓ Enable two-factor authentication</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

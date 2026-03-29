@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - SmartDebate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.css" rel="stylesheet" />
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%); color: #e2e8f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(148, 163, 184, 0.1); }
+        .gradient-text { background: linear-gradient(135deg, #6C5CE7 0%, #00C2FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .btn-gradient { background: linear-gradient(135deg, #6C5CE7 0%, #00C2FF 100%); transition: all 0.3s ease; }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4); }
+        nav { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.1); }
+        #mobileMenu { transition: all 0.3s ease; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-comments text-2xl gradient-text"></i>
+                    <span class="font-bold text-xl gradient-text">SmartDebate</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="../../../index.html" class="hover:text-cyan-400 transition font-semibold">Home</a>
+                    <a href="about.html" class="hover:text-cyan-400 transition font-semibold">About</a>
+                    <a href="../contact/contact.html" class="hover:text-cyan-400 transition font-semibold">Contact</a>
+                </div>
+
+                <!-- Desktop Auth Buttons -->
+                <div class="hidden md:flex space-x-4">
+                    <a href="../sign up/signup.html" class="px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition font-semibold">Sign Up</a>
+                    <a href="../sign in/signin.html" class="px-4 py-2 rounded-lg btn-gradient text-white font-semibold">Sign In</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-cyan-400 text-2xl hover:text-cyan-300 transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu (Hidden by default) -->
+            <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 border-t border-slate-700 py-4">
+                <div class="flex flex-col space-y-4 px-4">
+                    <a href="../../../index.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">Home</a>
+                    <a href="about.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">About</a>
+                    <a href="../contact/contact.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">Contact</a>
+                    <div class="border-t border-slate-700 pt-4 flex flex-col space-y-2">
+                        <a href="../sign up/signup.html" class="px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition font-semibold text-center">Sign Up</a>
+                        <a href="../sign in/signin.html" class="px-4 py-2 rounded-lg btn-gradient text-white font-semibold text-center">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="max-w-6xl mx-auto px-4 py-16 text-center">
+        <h1 class="text-5xl font-bold mb-4 gradient-text">About SmartDebate</h1>
+        <p class="text-xl text-slate-300 max-w-2xl mx-auto">Our mission is to create a safe, respectful space where people can engage in meaningful discussions and learn from diverse perspectives.</p>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glass rounded-xl p-8 border border-purple-500/20">
+                <h2 class="text-2xl font-bold mb-4 gradient-text">Our Mission</h2>
+                <p class="text-slate-300 leading-relaxed">To empower individuals from diverse backgrounds to engage in respectful, evidence-based debates that challenge perspectives, foster critical thinking, and build bridges across ideological divides.</p>
+            </div>
+            <div class="glass rounded-xl p-8 border border-cyan-500/20">
+                <h2 class="text-2xl font-bold mb-4 gradient-text">Our Vision</h2>
+                <p class="text-slate-300 leading-relaxed">A world where disagreement is seen as an opportunity for growth, not conflict. Where intelligent discussion shapes society, and where everyone's voice can be heard and respected.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold mb-12 text-center gradient-text">Our Core Values</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="glass rounded-lg p-6 border border-purple-500/20 text-center">
+                <div class="text-4xl mb-4">🤝</div>
+                <h3 class="font-bold mb-2">Respect</h3>
+                <p class="text-slate-400 text-sm">We believe in treating all viewpoints with dignity and respect.</p>
+            </div>
+            <div class="glass rounded-lg p-6 border border-cyan-500/20 text-center">
+                <div class="text-4xl mb-4">💡</div>
+                <h3 class="font-bold mb-2">Growth</h3>
+                <p class="text-slate-400 text-sm">We encourage learning and personal development through dialogue.</p>
+            </div>
+            <div class="glass rounded-lg p-6 border border-blue-500/20 text-center">
+                <div class="text-4xl mb-4">🔒</div>
+                <h3 class="font-bold mb-2">Safety</h3>
+                <p class="text-slate-400 text-sm">User safety and privacy are our top priorities.</p>
+            </div>
+            <div class="glass rounded-lg p-6 border border-green-500/20 text-center">
+                <div class="text-4xl mb-4">🌍</div>
+                <h3 class="font-bold mb-2">Inclusivity</h3>
+                <p class="text-slate-400 text-sm">We welcome voices from all backgrounds and cultures.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-700 mt-16 py-12 px-4">
+        <div class="max-w-6xl mx-auto text-center text-slate-400">
+            <p>&copy; 2024 SmartDebate. All rights reserved.</p>
+            <p class="text-sm mt-2">Lab Task 3 | University of Lahore | Saniya Ali (70147142)</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.4.1/dist/flowbite.min.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close menu when a link is clicked
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

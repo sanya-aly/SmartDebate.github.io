@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDebate - Connect. Discuss. Debate.</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE DARK MODE (DEFAULT) ===== */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: #e2e8f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6C5CE7 0%, #00C2FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #6C5CE7 0%, #00C2FF 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(108,92,231,0.4); }
+        nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.3s ease;
+        }
+        input, select, textarea {
+            background: rgba(51, 65, 85, 0.5) !important;
+            border: 1px solid rgba(148, 163, 184, 0.2) !important;
+            color: #e2e8f0 !important;
+            transition: all 0.3s ease;
+        }
+        input::placeholder, textarea::placeholder { color: rgba(148, 163, 184, 0.5) !important; }
+        input:focus, select:focus, textarea:focus {
+            border-color: #00C2FF !important;
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(0,194,255,0.1) !important;
+        }
+        select option { background: #1e293b; color: #e2e8f0; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(108,92,231,0.2); }
+
+        /* ===== LIGHT MODE ===== */
+        body.light-mode {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%) !important;
+            color: #1e293b !important;
+        }
+        body.light-mode nav {
+            background: rgba(255,255,255,0.95) !important;
+            border-bottom: 1px solid rgba(0,0,0,0.1) !important;
+        }
+        body.light-mode .glass {
+            background: rgba(255,255,255,0.85) !important;
+            border: 1px solid rgba(0,0,0,0.1) !important;
+            color: #1e293b !important;
+        }
+        body.light-mode input,
+        body.light-mode select,
+        body.light-mode textarea {
+            background: rgba(255,255,255,0.9) !important;
+            border: 1px solid rgba(0,0,0,0.2) !important;
+            color: #1e293b !important;
+        }
+        body.light-mode input::placeholder,
+        body.light-mode textarea::placeholder { color: rgba(0,0,0,0.4) !important; }
+        body.light-mode select option { background: #ffffff; color: #1e293b; }
+        body.light-mode .text-slate-300,
+        body.light-mode .text-slate-400 { color: #475569 !important; }
+        body.light-mode .text-slate-500 { color: #64748b !important; }
+        body.light-mode footer { border-top: 1px solid rgba(0,0,0,0.1) !important; }
+
+        /* ===== MODAL ===== */
+        #editModal {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        #editModal.hidden { display: none !important; }
+        #mobileMenu { transition: all 0.3s ease; }
+
+        /* ===== HERO SECTION ===== */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(108,92,231,0.1) 0%, rgba(0,194,255,0.1) 100%);
+            border-radius: 20px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+    </style>
+</head>
+<body class="dark-mode">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-comments text-2xl gradient-text"></i>
+                <span class="font-bold text-xl gradient-text">SmartDebate</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-cyan-400 transition font-semibold">Home</a>
+                <a href="src/pages/about/about.html" class="hover:text-cyan-400 transition font-semibold">About</a>
+                <a href="src/pages/contact/contact.html" class="hover:text-cyan-400 transition font-semibold">Contact</a>
+            </div>
+
+            <!-- Desktop Right Side -->
+            <div class="hidden md:flex items-center space-x-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggleBtn" title="Toggle Theme"
+                    class="w-10 h-10 rounded-full glass flex items-center justify-center hover:border-cyan-400 transition border border-slate-600">
+                    <i class="fas fa-sun text-yellow-400"></i>
+                </button>
+                <a href="src/pages/sign up/signup.html" class="px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition font-semibold">Sign Up</a>
+                <a href="src/pages/sign in/signin.html" class="px-4 py-2 rounded-lg btn-gradient text-white font-semibold">Sign In</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-cyan-400 text-2xl hover:text-cyan-300 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" style="display:none;" class="bg-slate-900/95 border-t border-slate-700 py-4">
+            <div class="flex flex-col space-y-4 px-4">
+                <a href="index.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">Home</a>
+                <a href="src/pages/about/about.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">About</a>
+                <a href="src/pages/contact/contact.html" class="hover:text-cyan-400 transition font-semibold text-lg py-2">Contact</a>
+                <div class="border-t border-slate-700 pt-4 flex flex-col space-y-2">
+                    <!-- Mobile Theme Toggle -->
+                    <button id="themeToggleBtnMobile"
+                        class="px-4 py-2 rounded-lg glass border border-slate-600 text-center font-semibold">
+                        🌙 Toggle Theme
+                    </button>
+                    <a href="src/pages/sign up/signup.html" class="px-4 py-2 rounded-lg border border-cyan-400 text-cyan-400 text-center font-semibold">Sign Up</a>
+                    <a href="src/pages/sign in/signin.html" class="px-4 py-2 rounded-lg btn-gradient text-white font-semibold text-center">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-gradient mx-4 md:mx-auto max-w-6xl mt-8 px-8 py-14 text-center fade-in">
+    <div class="float-anim inline-block mb-4">
+        <i class="fas fa-comments text-6xl gradient-text"></i>
+    </div>
+    <h1 class="text-4xl md:text-6xl font-bold mb-4 gradient-text">SmartDebate</h1>
+    <p class="text-lg md:text-xl text-slate-300 mb-3">Connect. Discuss. Debate.</p>
+    <p class="text-slate-400 mb-8 max-w-2xl mx-auto">Find people discussing the same topics in real time. Share your thoughts, challenge ideas, and grow together.</p>
+    <div class="flex justify-center gap-4 flex-wrap">
+        <a href="#crud-section" class="btn-gradient px-8 py-3 rounded-lg text-white font-semibold">Start Debate</a>
+        <a href="#filter-section" class="px-8 py-3 rounded-lg border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition font-semibold">Explore Topics</a>
+    </div>
+</section>
+
+<!-- ===== ANALYTICS DASHBOARD ===== -->
+<section class="max-w-6xl mx-auto px-4 py-10">
+    <h2 class="text-2xl font-bold mb-6 gradient-text">📊 Live Analytics</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass theme-card rounded-xl p-5 text-center border border-purple-500/20">
+            <p class="text-3xl font-bold gradient-text" id="totalDebatesStats">0</p>
+            <p class="text-slate-400 text-sm mt-1">Total Debates</p>
+        </div>
+        <div class="glass theme-card rounded-xl p-5 text-center border border-cyan-500/20">
+            <p class="text-3xl font-bold text-green-400" id="activeDebatesStats">0</p>
+            <p class="text-slate-400 text-sm mt-1">Active</p>
+        </div>
+        <div class="glass theme-card rounded-xl p-5 text-center border border-yellow-500/20">
+            <p class="text-3xl font-bold text-yellow-400" id="avgRatingStats">0</p>
+            <p class="text-slate-400 text-sm mt-1">Avg Rating</p>
+        </div>
+        <div class="glass theme-card rounded-xl p-5 text-center border border-orange-500/20">
+            <p class="text-3xl font-bold text-orange-400" id="trendingDebatesStats">0</p>
+            <p class="text-slate-400 text-sm mt-1">Trending</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ADD DEBATE FORM (CREATE) ===== -->
+<section id="crud-section" class="max-w-6xl mx-auto px-4 py-6">
+    <div class="glass theme-card rounded-xl p-8 border border-purple-500/20">
+        <h2 class="text-2xl font-bold mb-6 gradient-text">➕ Add New Debate</h2>
+
+        <form id="addDebateForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Title -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Debate Title *</label>
+                <input type="text" id="debateTitle" placeholder="Enter debate title..."
+                    class="w-full px-4 py-3 rounded-lg">
+            </div>
+
+            <!-- Topic -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Topic *</label>
+                <select id="debateTopic" class="w-full px-4 py-3 rounded-lg">
+                    <option value="">Select Topic</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Climate">Climate</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Education">Education</option>
+                    <option value="Politics">Politics</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Author -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Author Name *</label>
+                <input type="text" id="debateAuthor" placeholder="Your name..."
+                    class="w-full px-4 py-3 rounded-lg">
+            </div>
+
+            <!-- Difficulty -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Difficulty</label>
+                <select id="debateDifficulty" class="w-full px-4 py-3 rounded-lg">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate" selected>Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <!-- Category -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Category</label>
+                <select id="debateCategory" class="w-full px-4 py-3 rounded-lg">
+                    <option value="General">General</option>
+                    <option value="Tech & Innovation">Tech & Innovation</option>
+                    <option value="Environment">Environment</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Politics">Politics</option>
+                    <option value="Finance">Finance</option>
+                </select>
+            </div>
+
+            <!-- Status -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Status</label>
+                <select id="debateStatus" class="w-full px-4 py-3 rounded-lg">
+                    <option value="Active">Active</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+
+            <!-- Date -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Date *</label>
+                <input type="date" id="debateDate" class="w-full px-4 py-3 rounded-lg">
+            </div>
+
+            <!-- Description -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Description *</label>
+                <textarea id="debateDescription" rows="3" placeholder="Describe the debate topic..."
+                    class="w-full px-4 py-3 rounded-lg resize-none"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="md:col-span-2">
+                <button type="button" id="addDebateBtn"
+                    class="btn-gradient w-full py-3 rounded-lg text-white font-bold text-lg">
+                    <i class="fas fa-plus mr-2"></i> Add Debate
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- ===== FILTER SECTION ===== -->
+<section id="filter-section" class="max-w-6xl mx-auto px-4 py-6">
+    <div class="glass theme-card rounded-xl p-6 border border-cyan-500/20">
+        <h2 class="text-2xl font-bold mb-5 gradient-text">🔍 Search & Filter Debates</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <!-- Filter 1: Keyword Search -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Search Keyword</label>
+                <input type="text" id="filterKeyword" placeholder="Search title or description..."
+                    class="w-full px-4 py-2 rounded-lg">
+            </div>
+
+            <!-- Filter 2: Topic -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Filter by Topic</label>
+                <select id="filterTopic" class="w-full px-4 py-2 rounded-lg">
+                    <option value="">All Topics</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Climate">Climate</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Education">Education</option>
+                    <option value="Politics">Politics</option>
+                    <option value="Finance">Finance</option>
+                </select>
+            </div>
+
+            <!-- Filter 3: Status -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Filter by Status</label>
+                <select id="filterStatus" class="w-full px-4 py-2 rounded-lg">
+                    <option value="">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+
+            <!-- Filter 4: Difficulty -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Filter by Difficulty</label>
+                <select id="filterDifficulty" class="w-full px-4 py-2 rounded-lg">
+                    <option value="">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+
+            <!-- Filter 5: Min Rating -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Min Rating</label>
+                <select id="filterRating" class="w-full px-4 py-2 rounded-lg">
+                    <option value="">Any Rating</option>
+                    <option value="4.0">4.0+</option>
+                    <option value="4.5">4.5+</option>
+                    <option value="4.8">4.8+</option>
+                </select>
+            </div>
+
+            <!-- Filter 6: Trending -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Trending Only</label>
+                <select id="filterTrending" class="w-full px-4 py-2 rounded-lg">
+                    <option value="">All</option>
+                    <option value="yes">🔥 Trending Only</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Sort -->
+        <div class="flex flex-wrap gap-4 items-end">
+            <div class="flex-1 min-w-48">
+                <label class="block text-sm font-semibold mb-2">Sort By</label>
+                <select id="sortBy" class="w-full px-4 py-2 rounded-lg">
+                    <option value="">Default</option>
+                    <option value="rating">⭐ Top Rated</option>
+                    <option value="date">📅 Latest First</option>
+                    <option value="participants">👥 Most Participants</option>
+                    <option value="views">👁️ Most Views</option>
+                </select>
+            </div>
+            <button id="resetFiltersBtn"
+                class="px-6 py-2 rounded-lg border border-red-400 text-red-400 hover:bg-red-400 hover:text-white transition font-semibold">
+                <i class="fas fa-times mr-1"></i> Reset
+            </button>
+        </div>
+
+        <!-- Filter Info Messages -->
+        <div class="mt-4 space-y-1 text-sm">
+            <p id="trendingInfo" class="text-orange-400"></p>
+            <p id="activeInfo" class="text-green-400"></p>
+            <p id="participantInfo" class="text-cyan-400"></p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DEBATES DISPLAY SECTION (READ) ===== -->
+<section class="max-w-6xl mx-auto px-4 py-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold gradient-text">
+            🗣️ All Debates
+            <span class="text-lg text-slate-400 font-normal ml-2">
+                (<span id="debateCount">0</span> results)
+            </span>
+        </h2>
+    </div>
+
+    <!-- No debates message -->
+    <div id="noDebatesMessage" class="hidden text-center py-16">
+        <i class="fas fa-search text-5xl text-slate-600 mb-4"></i>
+        <p class="text-slate-400 text-xl">No debates found!</p>
+        <p class="text-slate-500 text-sm mt-2">Try changing your filters.</p>
+    </div>
+
+    <!-- Debates Grid -->
+    <div id="debatesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards will be inserted here by JS -->
+    </div>
+</section>
+
+<!-- ===== EDIT MODAL (UPDATE) ===== -->
+<div id="editModal" class="hidden">
+    <div class="glass theme-card rounded-2xl p-8 border border-cyan-500/30 w-full max-w-2xl mx-4 max-h-screen overflow-y-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold gradient-text">✏️ Edit Debate</h2>
+            <button id="closeModalBtn" class="text-slate-400 hover:text-white text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <input type="hidden" id="editDebateId">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Title -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Title *</label>
+                <input type="text" id="editTitle" class="w-full px-4 py-3 rounded-lg">
+            </div>
+            <!-- Topic -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Topic *</label>
+                <select id="editTopic" class="w-full px-4 py-3 rounded-lg">
+                    <option value="Technology">Technology</option>
+                    <option value="Climate">Climate</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Education">Education</option>
+                    <option value="Politics">Politics</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <!-- Author -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Author *</label>
+                <input type="text" id="editAuthor" class="w-full px-4 py-3 rounded-lg">
+            </div>
+            <!-- Difficulty -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Difficulty</label>
+                <select id="editDifficulty" class="w-full px-4 py-3 rounded-lg">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+            <!-- Status -->
+            <div>
+                <label class="block text-sm font-semibold mb-2">Status</label>
+                <select id="editStatus" class="w-full px-4 py-3 rounded-lg">
+                    <option value="Active">Active</option>
+                    <option value="Closed">Closed</option>
+                </select>
+            </div>
+            <!-- Date -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Date *</label>
+                <input type="date" id="editDate" class="w-full px-4 py-3 rounded-lg">
+            </div>
+            <!-- Description -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-semibold mb-2">Description *</label>
+                <textarea id="editDescription" rows="3" class="w-full px-4 py-3 rounded-lg resize-none"></textarea>
+            </div>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+            <button id="updateDebateBtn" class="flex-1 btn-gradient py-3 rounded-lg text-white font-bold">
+                <i class="fas fa-save mr-2"></i> Update Debate
+            </button>
+            <button id="cancelEditBtn" class="flex-1 py-3 rounded-lg border border-slate-500 text-slate-400 hover:bg-slate-700 transition font-bold">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold mb-12 text-center gradient-text">How It Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass theme-card rounded-xl p-8 text-center border border-purple-500/20">
+            <div class="w-16 h-16 rounded-full btn-gradient flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl font-bold text-white">1</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Enter Topic</h3>
+            <p class="text-slate-400">Choose a topic you are passionate about.</p>
+        </div>
+        <div class="glass theme-card rounded-xl p-8 text-center border border-cyan-500/20">
+            <div class="w-16 h-16 rounded-full btn-gradient flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl font-bold text-white">2</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Get Matched</h3>
+            <p class="text-slate-400">Our system matches you with other debaters.</p>
+        </div>
+        <div class="glass theme-card rounded-xl p-8 text-center border border-blue-500/20">
+            <div class="w-16 h-16 rounded-full btn-gradient flex items-center justify-center mx-auto mb-4">
+                <span class="text-2xl font-bold text-white">3</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">Start Debate</h3>
+            <p class="text-slate-400">Engage in respectful and meaningful discussion.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-slate-700 mt-8 py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-3">
+                    <i class="fas fa-comments gradient-text text-xl"></i>
+                    <span class="font-bold gradient-text">SmartDebate</span>
+                </div>
+                <p class="text-slate-400 text-sm">Empowering people to engage in meaningful discussions worldwide.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li><a href="index.html" class="hover:text-cyan-400 transition">Home</a></li>
+                    <li><a href="src/pages/about/about.html" class="hover:text-cyan-400 transition">About</a></li>
+                    <li><a href="src/pages/contact/contact.html" class="hover:text-cyan-400 transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Auth</h4>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li><a href="src/pages/sign in/signin.html" class="hover:text-cyan-400 transition">Sign In</a></li>
+                    <li><a href="src/pages/sign up/signup.html" class="hover:text-cyan-400 transition">Sign Up</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 text-xl transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 text-xl transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 text-xl transition"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-700 pt-6 text-center text-slate-400">
+            <p>&copy; 2026 SmartDebate. All rights reserved.</p>
+            <p class="text-sm mt-2">Assignment 02 | Web Engineering | University of Lahore | Saniya Ali (70147142)</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script type="module" src="src/pages/home/home.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ==========================================
+    // MOBILE MENU TOGGLE
+    // ==========================================
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+            if (mobileMenu.style.display === "none" || mobileMenu.style.display === "") {
+                mobileMenu.style.display = "block";
+            } else {
+                mobileMenu.style.display = "none";
+            }
+        });
+        mobileMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.style.display = "none";
+            });
+        });
+    }
+
+    // ==========================================
+    // THEME TOGGLE
+    // ==========================================
+    const THEME_KEY = "smartdebate_theme";
+
+    const applyTheme = (theme) => {
+        const body = document.body;
+        const btn = document.getElementById("themeToggleBtn");
+        const btnMobile = document.getElementById("themeToggleBtnMobile");
+
+        if (theme === "light") {
+            body.classList.remove("dark-mode");
+            body.classList.add("light-mode");
+            if (btn) btn.innerHTML = `<i class="fas fa-moon text-slate-700"></i>`;
+            if (btnMobile) btnMobile.textContent = "☀️ Toggle Theme";
+        } else {
+            body.classList.remove("light-mode");
+            body.classList.add("dark-mode");
+            if (btn) btn.innerHTML = `<i class="fas fa-sun text-yellow-400"></i>`;
+            if (btnMobile) btnMobile.textContent = "🌙 Toggle Theme";
+        }
+        localStorage.setItem(THEME_KEY, theme);
+    };
+
+    const toggleThemeInline = () => {
+        const current = localStorage.getItem(THEME_KEY) || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+    };
+
+    // Saved theme apply karo page load pe
+    const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+    applyTheme(savedTheme);
+
+    // Buttons pe listeners lagao
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const themeBtnMobile = document.getElementById("themeToggleBtnMobile");
+    if (themeBtn) themeBtn.addEventListener("click", toggleThemeInline);
+    if (themeBtnMobile) themeBtnMobile.addEventListener("click", toggleThemeInline);
+
+}); // DOMContentLoaded end
+</script>
+
+</body>
+</html>
