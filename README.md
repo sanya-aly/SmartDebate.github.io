@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="" alt="SmartDebate Logo" width="100" />
-  <h1>StudySync</h1>
+  <h1>SmartDebate</h1>
   <p><strong>Assignment 02: Dynamic Web Application using JavaScript, DOM, CRUD & Advanced Methods</strong></p>
 </div>
 
