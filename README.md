@@ -5,7 +5,7 @@
 
 ## 🌐 Links
 - **Live Demo: https://sanya-aly.github.io/SmartDebate.github.io/  
-- **GitHub Repository:** https://github.com/sanya-aly/SmartDebate.github.io/edit/main/README.md 
+- **GitHub Repository:** https://github.com/sanya-aly/SmartDebate.github.io/blob/main/README.md
 
 ---
 
