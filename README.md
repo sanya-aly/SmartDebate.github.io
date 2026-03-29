@@ -1,0 +1,47 @@
+Assignment 02: Dynamic Web Application using JavaScript, DOM, CRUD & Advanced Methods
+
+🌐 Links
+**Live Demo: https://sanya-aly.github.io/SmartDebate.github.io/ 
+GitHub Repository:(https://github.com/sanya-aly/SmartDebate.github.io/edit/main/README.md)
+📖 Brief Project Overview
+SmartDebate is a web-based platform designed to facilitate structured discussions and debates.
+It allows users to present arguments, counter opinions, and enhance their communication and critical thinking abilities.
+It satisfies all assignment requirements by translating vanilla DOM concepts into modern JS architecture (ES6 + Components).
+
+✨ Key Features
+Multi-Page Routing: 6 Pages minimum (Home, About Us, Contact Us, Groups CRUD, Sign In, Sign Up, Dashboard).
+Robust Array of Objects CRUD: Create, Read, Update, and Delete Study Groups directly mutating Application State containing JavaScript Array of Objects (db.js). Form submissions append objects ([...array]).
+Advanced Array Methods: We utilize 5+ filters including:
+Array.filter() (search by topic/string/category/price)
+Array.map() (dynamic DOM injection mapping to Grid Cards)
+Array.sort() (sorting grid elements by highest/lowest price or newest Date)
+Array.reduce() (accumulating total count of free groups)
+Array.every() & Array.some() & Array.find() (analytics bar identifying specific elements)
+Array.includes()
+Extensive String Manipulation (10+ Methods): Our Groups.jsx system deeply cleanses data strings utilizing 10 native JS properties including .toUpperCase(), .toLowerCase(), .trim(), .includes(), .substring(), .replace(), .split(), concat(), .startsWith(), and .endsWith().
+Theme Toggle Persistence: Located inside the Navbar across all pages. Toggles .glass-panel UI into Light Theme (var(--bg-primary)) and persists the chosen string value in localStorage.setItem('studysync_theme_preference').
+💻 Technologies Used
+JavaScript (ES6): Complete functional logic, Object destructuring, Map/Reduce algorithms, LocalStorage parsing, and Arrow Functions.
+React (Vite): Utilized as the ultimate DOM manipulation layer replacing raw vanilla JS document.createElement.
+Tailwind CSS v4: Modern Utility CSS for Glassmorphism & Responsive Grids.
+Framer Motion: High-fidelity Gen-Z CSS Animations.
+📁 Project Structure
+studysync/
+├── index.html
+├── src/
+│   ├── database/
+│   │   └── db.js                  // Array of Objects Data Initialization
+│   ├── constants/
+│   │   └── themeConstants.js      // Theme strings dictionary
+│   ├── utils/
+│   │   └── themeUtils.js          // LocalStorage toggle logic (Modular JS)
+│   ├── components/
+│   │   └── Navbar.jsx             // Consistent across pages (Theme Button)
+│   └── pages/
+│       ├── Groups/
+│       │   └── Groups.jsx         // All CRUD logic + String Methods + Filter Algorithms
+│       ├── Home/
+│       ├── About/
+│       ├── Contact/
+│       └── Auth/
+\
